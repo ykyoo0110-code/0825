@@ -1,0 +1,874 @@
+/* ================= 1. 기본 스타일 초기화 ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111; /* 본문 기본 블랙 */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* 화면 중앙 정렬을 위한 공통 컨테이너 */
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ================= 2. HEADER 디자인 ================= */
+.header-wrap {
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.top-util-bar {
+  background: #f8f8f8;
+  font-size: 11px;
+  color: #777777;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.top-util-bar .inner {
+  display: flex;
+  justify-content: flex-end; /* 오른쪽 정렬 */
+  align-items: center;
+}
+
+.top-util-bar ul,
+#topNavList {
+  display: flex;             /* 세로 목록을 가로 한 줄로 변경 */
+  flex-direction: row;       /* 가로 방향 배치 */
+  align-items: center;
+  gap: 14px;                 /* 메뉴 글자 사이 간격 */
+  list-style: none;          /* 불릿(점) 제거 */
+  margin: 0;
+  padding: 0;
+}
+
+#topNavList {
+  display: flex;
+  gap: 14px;
+}
+
+#topNavList li a {
+  color: #777777; /* 최상단 유틸 메뉴 회색 */
+}
+
+#topNavList li a:hover {
+  color: #111111;            /* 마우스 올렸을 때 검정색 */
+}
+
+.main-header {
+  padding: 14px 0;
+}
+
+.main-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* 노란색 풍선 로고 마크 */
+.balloon-icon {
+  width: 36px;
+  height: 36px;
+  background: #ffc200;
+  border: 2px solid #111111;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.logo-main {
+  font-size: 22px;
+  font-weight: 900;
+  color: #111;
+}
+
+/* 노란색 타원형 검색창 */
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 2px solid #ffb800;
+  border-radius: 25px;
+  padding: 6px 16px;
+  width: 340px;
+  height: 46px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+}
+
+.quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.quick-nav a {
+  color: #222222;           /*  퀵링크 기본 글자색 */
+}
+
+.quick-nav a:hover {
+  color: #f37321;           /*  퀵링크 마우스 올렸을 때 색상 (주황/노랑 포인트) */
+}
+
+.gnb-bar {
+  padding: 10px 0 12px;
+}
+
+.gnb-list {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.gnb-list a {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;           /* GNB 메뉴 기본 글자색 */
+  transition: color 0.15s;
+}
+
+.gnb-list a:hover {
+  color: #f37321;           /*  GNB 메뉴 마우스 올렸을 때 색상 */
+}
+
+/* ================= 메인 상단 배너 슬라이더 ================= */
+.top-banners-section {
+  padding: 24px 0 30px;
+}
+
+/* 
+ * [슬라이더 핵심 ] 
+ * 뷰포트(창문): 1200px 밖으로 삐져나가는 카드를 숨김(overflow: hidden) 
+ */
+.slider-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 16px;
+}
+
+/* 
+ * [슬라이더 핵심] 
+ * 트랙(기차): 모든 카드가 가로로 일렬 배치되며, transform으로 움직임 
+ */
+.slider-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.45s ease-in-out; /* 부드럽게 이동하는 애니메이션 */
+  will-change: transform;
+}
+
+/* 
+ * [슬라이더 핵심] 
+ * 한 화면에 3장씩 보이게 하기 위한 계산:
+ * 전체 폭(100%)에서 사이 여백 2개(40px)를 뺀 후 3등분
+ */
+.banner-card {
+  flex: 0 0 calc((100% - 40px) / 3);
+  position: relative;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  color: #ffffff;
+ }
+
+/* 상단 배너 슬라이드 호버 효과 */
+.banner-card {
+  cursor: pointer; /* 마우스 오버 시 손가락 포인터로 변경 */
+}
+
+.banner-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.banner-card img {
+  /* 부드러운 확대 애니메이션을 위한 transition (0.4초) */
+  transition: transform 0.4s ease-out;
+}
+
+.banner-card:hover img {
+  /* 마우스 올렸을 때 이미지를 1.06배 확대 */
+  transform: scale(1.06);
+}
+
+.banner-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%);
+  z-index: 1;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.banner-tag {
+  font-size: 12px;
+  color: #e5e5e5;
+  margin-bottom: 6px;
+}
+
+.banner-title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #ffffff;
+  white-space: pre-line;
+}
+
+.slider-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* ◀ 전체 묶음을 정중앙으로 배치 */
+  gap: 20px;               /* ◀ 게이지선과 우측 버튼들 사이 간격 */
+  margin-top: 24px;
+  width: 100%;
+}
+
+/* 회색 배경 트랙 */
+/* 중앙에 배치될 게이지 트랙 (회색 선) */
+.progress-bar-track {
+  width: 500px;            /* ◀ 중앙에 알맞은 고정 너비 */
+  height: 3px;
+  background-color: #e5e5e5;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 검은색 활성 게이지 선 (움직이는 선) */
+.progress-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 33.333%;          /* ◀ 기본 3단계 너비 */
+  background-color: #0a0a0a;
+  border-radius: 2px;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s;
+}
+
+
+/* 숫자 인디케이터(1/3) 및 화살표 버튼 묶음 */
+.slider-controls-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-indicator {
+  font-size: 13px;
+  font-weight: 600;
+  color: #888888;
+  min-width: 36px;         /* 글자 깜빡임 방지 고정폭 */
+}
+
+.btn-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d5d5d5;
+  background: #ffffff;
+  color: #333333;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-arrow:hover {
+  background: #f0f0f0;
+  border-color: #999999;
+}
+
+/* ================= 상품 4열 그리드 ================= */
+.section-title-wrap {
+  margin: 40px 0 16px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: #777777;
+  margin-top: 4px;
+}
+
+.product-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.p-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.p-card {
+  cursor: pointer; /* 손가락 포인터로 변경 */
+}
+
+
+.p-thumb {
+  position: relative;
+  width: 100%;
+  padding-top: 65%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.p-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-thumb img {
+  /* 이미지 확대 부드러운 전환 효과 */
+  transition: transform 0.35s ease-out;
+}
+
+.p-card:hover .p-title {
+  /* 카드에 마우스 올렸을 때 제목 색상도 살짝 강조 (노랑풍선 포인트 컬러) */
+  color: #f39c12;
+}
+
+.p-card:hover .p-thumb img {
+  /* 카드에 마우스 올리면 썸네일 이미지가 1.08배 확대 */
+  transform: scale(1.08);
+}
+
+
+.p-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: #5c77a9;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.p-info {
+  padding: 10px 0 4px;
+}
+
+.p-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 6px;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.p-period {
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 6px;
+}
+
+.p-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.p-price span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #222222;
+}
+
+/* ================= 오늘의 타임특가 ================= */
+.timedeal-box {
+  display: flex;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.timedeal-box {
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.timedeal-box:hover {
+  /* 마우스 올렸을 때 카드 주변에 부드러운 그림자 생성 */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.timedeal-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.timedeal-left img {
+  transition: transform 0.4s ease-out;
+}
+
+.timedeal-box:hover .timedeal-left img {
+  transform: scale(1.04);
+}
+
+.timedeal-left {
+  flex: 1.1;
+  position: relative;
+  min-height: 240px;
+}
+
+.timedeal-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.timedeal-right {
+  flex: 1.4;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.timer-tag {
+  display: inline-block;
+  background: #fff0f2;
+  color: #e52528;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.deal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 8px;
+}
+
+.deal-desc {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.deal-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.price-left .origin {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 13px;
+}
+
+.price-left .sale {
+  font-size: 22px;
+  font-weight: 900;
+  color: #111;
+}
+
+.btn-reserve {
+  background: #111;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ================= 원형 테마 여행지 ================= */
+.theme-circles {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0 60px;
+}
+
+.circle-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+
+.circle-item {
+  cursor: pointer; /* 손가락 포인터로 변경 */
+}
+
+.circle-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circle-item img {
+  /* 이미지 확대 애니메이션 전환 속도 */
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.circle-item:hover img {
+  /* 마우스 올렸을 때 동그란 틀(overflow:hidden) 안에서 이미지가 1.15배 줌인 */
+  transform: scale(1.15);
+}
+
+.circle-item .circle-text {
+  /* 마우스 올렸을 때 텍스트도 살짝 선명해지는 효과 */
+  transition: transform 0.3s ease;
+}
+
+.circle-item:hover .circle-text {
+  transform: scale(1.05); /* 글자도 살짝 확대 */
+}
+
+.circle-item .circle-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.circle-text {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: pre-line;
+}
+
+
+/* =================================================================
+   FOOTER 스타일 
+   ================================================================= */
+.site-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e2e2;
+  color: #333333;
+  margin-top: 60px;
+}
+
+/* [8-1] 최상단 CS 퀵메뉴 바 */
+.footer-cs-quick {
+  background-color: #f7f7f7;
+  border-bottom: 1px solid #ededed;
+  padding: 12px 0;
+}
+
+.footer-cs-list {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #444444;
+}
+
+.footer-cs-list a:hover {
+  color: #111111;
+}
+
+/* [8-2] 중앙 노랑풍선 고객센터 & 전화번호 영역 */
+.footer-cs-main {
+  padding: 36px 0 30px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cs-flex-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* 좌측 운영시간 안내 */
+.cs-left-info {
+  flex: 1.1;
+  padding-right: 30px;
+}
+
+.cs-main-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 14px;
+}
+
+.cs-hours {
+  font-size: 13px;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.cs-hours strong {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.cs-notice-list {
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.8;
+}
+
+/* 우측 3개 전화번호 박스 */
+.cs-call-group {
+  flex: 1.4;
+  display: flex;
+  justify-content: space-between;
+  border-left: 1px solid #f0f0f0;
+  padding-left: 36px;
+}
+
+.cs-call-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.cs-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.cs-call-title {
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 6px;
+}
+
+.cs-call-num {
+  font-size: 22px;
+  font-weight: 900;
+  color: #111111;
+  letter-spacing: -0.5px;
+}
+
+.btn-cs-sub {
+  margin-top: 10px;
+  font-size: 11px;
+  border: 1px solid #333333;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #222222;
+  cursor: pointer;
+}
+
+/* [8-3] 약관 및 SNS 링크 바 */
+.footer-policy-bar {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.footer-policy-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.policy-list {
+  display: flex;
+  gap: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.policy-list a.highlight {
+  color: #2b77e5; /* 개인정보처리방침 강조 파란색 */
+}
+
+.sns-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.sns-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #333;
+}
+
+/* [8-4] 회사 상세정보 & 고객센터 메일 제휴 안내 */
+.footer-company-detail {
+  padding: 24px 0 20px;
+  font-size: 11px;
+  color: #666666;
+  line-height: 1.8;
+}
+
+.company-detail-flex {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.company-left {
+  flex: 1.5;
+}
+
+.company-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.company-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.kosdaq-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: #f37321;
+}
+
+.company-right {
+  flex: 1;
+}
+
+.cs-info-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.email-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 14px;
+  margin-top: 8px;
+}
+
+.email-list span {
+  color: #333;
+}
+
+.email-list a {
+  text-decoration: underline;
+  color: #666;
+}
+
+/* [8-5] 7개 품질/보안 인증 마크 그리드 */
+.cert-mark-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+}
+
+.cert-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 10px;
+  color: #555555;
+  background-color: #fafafa;
+}
+
+.cert-title {
+  font-weight: 800;
+  color: #222222;
+  margin-bottom: 2px;
+}
+
+.cert-sub {
+  white-space: pre-line;
+  line-height: 1.2;
+}
+
+/* [8-6] 법적 고지사항 및 카피라이트 */
+.footer-legal-notice {
+  font-size: 10.5px;
+  color: #888888;
+  line-height: 1.7;
+  padding-bottom: 30px;
+}
+
+.footer-copyright {
+  margin-top: 12px;
+  color: #555555;
+}

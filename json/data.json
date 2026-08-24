@@ -1,0 +1,120 @@
+{
+  "header": {
+    "topNav": ["로그인", "회원가입", "예약확인/결제", "고객센터"],
+    "searchPlaceholder": "전일정 식사&워터파크 무제한! 괌 PIC",
+    "quickLinks": ["옐로Pick", "긴급특가", "8월신상", "이달의혜택", "여행기획전"],
+    "gnb": ["해외패키지", "에어텔", "허니문", "골프", "테마/크루즈", "프리미엄", "국내여행", "항공", "호텔", "투어&티켓", "KTX/렌터카", "기업/단체"]
+  },
+  "topBanners": [
+    {
+      "id": 1,
+      "tag": "인기 일정은 선착춘 마감",
+      "title": "일본여행 얼리버드 오픈!\n미리 예약하면 특가 혜택",
+      "imageUrl": "img/sld/sld4.jpg"
+    },
+    {
+      "id": 2,
+      "tag": "8월 한정, 3만원 쿠폰 발급",
+      "title": "힐링/관광/미식 대만족\n대만 완전정복 여행",
+      "imageUrl": "img/sld/sld2.jpg"
+    },
+    {
+      "id": 3,
+      "tag": "파트너로 떠나는 미니멀",
+      "title": "평생 기억될 단 하나의 순간\n라군에서 시작되는 로맨스",
+      "imageUrl": "img/sld/sld3.jpg"
+    },
+    {
+      "id": 4,
+      "tag": "얼리버드 가을 특가",
+      "title": "단풍 가득한 교토 힐링\n오사카/교토 3박 4일",
+      "imageUrl": "img/sld/sld1.jpg"
+    },
+    {
+      "id": 5,
+      "tag": "프리미엄 국적기 직항",
+      "title": "동유럽 3국 완벽 일주\n체코/오스트리아/헝가리",
+      "imageUrl": "img/sld/sld5.jpg"
+    }
+  ],
+  "recentProducts": [
+    {
+      "badge": "해외패키지",
+      "imageUrl": "img/sanpum/sp3.jpg",
+      "title": "[8월선발권] 다낭/호이안 4/5/6일",
+      "period": "26.08.25(화) 출발 | 인원무제한",
+      "price": "279,900"
+    },
+    {
+      "badge": "해외패키지",
+      "imageUrl": "img/sanpum/sp11.jpg",
+      "title": "청주출발 다낭/호이안 4/5일",
+      "period": "26.09.01(화) 출발 | 12회무이자",
+      "price": "259,900"
+    },
+    {
+      "badge": "해외패키지",
+      "imageUrl": "img/sanpum/sp1.png",
+      "title": "[황금연휴] 하노이/하롱베이 4/5일",
+      "period": "26.10.01(수) 출발 | 국적기직항",
+      "price": "279,900"
+    },
+    {
+      "badge": "해외패키지",
+      "imageUrl": "img/sanpum/sp12.png",
+      "title": "[제주출발] 방콕/파타야 5일",
+      "period": "26.09.10(목) 출발 | 특급호텔",
+      "price": "279,000"
+    }
+  ],
+  "timeDeal": {
+    "targetSeconds": 26880,
+    "title": "다낭/호이안 4/5/6일",
+    "desc1": "• 전일정 5성급 호텔 + 가이드경비 포함",
+    "desc2": "• 바나힐테마파크&호이안야간투어",
+    "desc3": "• 미니호텔1박제공(레이트체크아웃)",
+    "discountNotice": "최대 2.8만원 즉시할인!",
+    "originPrice": "335,000",
+    "salePrice": "304,000",
+    "imageUrl": "img/sanpum/sp13.jpg"
+  },
+  "themes": [
+    { "name": "알프스 절경\n스위스", "imageUrl": "img/sanpum/sp5.jpg" },
+    { "name": "황금빛 가을\n이탈리아", "imageUrl": "img/sanpum/sp14.jpg" },
+    { "name": "메이플 시즌\n캐나다", "imageUrl":"img/sanpum/sp15.png" },
+    { "name": "단풍절경\n오사카", "imageUrl": "img/sanpum/sp8.jpg" },
+    { "name": "온천여행\n규슈", "imageUrl": "img/sanpum/sp16.png" }
+  ],
+  "footer": {
+    "csQuickNav": ["고객센터", "공지사항", "자주하는질문", "1:1문의", "견적문의", "여행후기", "칭찬합시다", "무이자할부", "현금영수증"],
+    "policyLinks": [
+      { "title": "회사소개", "url": "#", "isHighlight": false },
+      { "title": "개인정보처리방침", "url": "#", "isHighlight": true },
+      { "title": "이용약관", "url": "#", "isHighlight": false },
+      { "title": "여행약관", "url": "#", "isHighlight": false },
+      { "title": "여행자보험", "url": "#", "isHighlight": false },
+      { "title": "대리점안내", "url": "#", "isHighlight": false },
+      { "title": "오시는 길", "url": "#", "isHighlight": false }
+    ],
+    "csCallList": [
+      { "icon": "🧳", "title": "패키지여행 상담", "tel": "1544-2288", "hasBtn": true },
+      { "icon": "✈️", "title": "자유여행 상담", "tel": "1644-3399", "hasBtn": false },
+      { "icon": "💼", "title": "부산/지방출발 상담", "tel": "051-713-0710", "hasBtn": false }
+    ],
+    "emails": [
+      { "type": "대표메일", "addr": "master@ybtour.com" },
+      { "type": "판매제휴", "addr": "salespartner@ybtour.com" },
+      { "type": "마케팅제휴", "addr": "marketing@ybtour.com" },
+      { "type": "대리점문의", "addr": "sales.agent@ybtour.co.kr" }
+    ],
+    "certMarks": [
+      { "title": "소비자중심경영", "sub": "명예의 전당\n공정거래위원장 표창" },
+      { "title": "공정거래위원회", "sub": "소비자중심경영\n국무총리 표창" },
+      { "title": "소비자중심경영", "sub": "공정거래위원장\n표창" },
+      { "title": "제45회", "sub": "국가품질경영대회\n서비스품질우수상" },
+      { "title": "SCSI 대한민국", "sub": "소셜미디어대상\n1위" },
+      { "title": "ICSI 대한민국", "sub": "인터넷소통대상\n기업부문 대상 1위" },
+      { "title": "정보보호", "sub": "관리체계 인증\nISMS" }
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ybtour_kkugi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header-wrap">
+    <div class="top-util-bar">
+      <div class="inner">
+        <ul id="topNavList"></ul>
+      </div>
+    </div>
+    
+    <div class="main-header">
+      <div class="inner">
+        <a href="#" class="logo-box">
+          <img src="img/head/logo_ev.png" alt="노랑풍선 로고" >
+          <strong class="logo-main"></strong>
+        </a>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="" />
+        </div>
+        <nav class="quick-nav" id="quickLinks"></nav>
+      </div>
+    </div>
+    
+    <nav class="gnb-bar">
+      <div class="inner">
+        <ul class="gnb-list" id="gnbList"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="inner">
+
+    <!-- 배너 슬라이더 -->
+    <section class="top-banners-section">
+      <!-- 뷰포트: 넘치는 슬라이드 숨김 -->
+      <div class="slider-viewport">
+        <!-- 트랙: transform을 통해 좌우로 움직이는 기차 역할 -->
+        <div class="slider-track" id="sliderTrack"></div>
+      </div>
+
+      <!-- [추가] 슬라이더 하단 진행 막대선 & 좌우 버튼 -->
+      <div class="slider-bottom-bar">
+        <!-- 움직이는 선 (Progress Bar) -->
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <!-- 숫자 인디케이터 및 좌우 버튼 -->
+        <div class="slider-controls-wrap">
+          <span class="page-indicator" id="pageIndicator">1 / 3</span>
+          <button type="button" class="btn-arrow" id="btnPrev" aria-label="이전 배너">‹</button>
+          <button type="button" class="btn-arrow" id="btnNext" aria-label="다음 배너">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!--최근 본 여행 그리드 -->
+    <section>
+      <div class="section-title-wrap">
+        <h2 class="section-title">최근 이런 여행을 보셨네요.</h2>
+        <p class="section-sub">고객님의 관심 상품과 연관된 추천 패키지</p>
+      </div>
+      <div class="product-grid-4" id="recentProducts"></div>
+    </section>
+
+    <!-- 오늘의 타임특가 -->
+    <section>
+      <div class="section-title-wrap">
+        <h2 class="section-title">최대 10만원 즉시할인, 오늘 특가 마감!</h2>
+      </div>
+      <div class="timedeal-box">
+        <div class="timedeal-left">
+          <img id="dealThumb" src="" alt="타임특가">
+        </div>
+        <div class="timedeal-right">
+          <div>
+            <span class="timer-tag" id="dealTimer">타임특가 계산중...</span>
+            <h3 class="deal-title" id="dealTitle"></h3>
+            <p class="deal-desc" id="dealDesc1"></p>
+            <p class="deal-desc" id="dealDesc2"></p>
+            <p class="deal-desc" id="dealDesc3"></p>
+          </div>
+          <div>
+            <p style="color: #e52528; font-weight:700; font-size:12px; margin-bottom:6px;" id="dealDiscountNotice"></p>
+            <div class="deal-price-row">
+              <div class="price-left">
+                <span class="origin" id="dealOriginPrice"></span>
+                <strong class="sale" id="dealSalePrice"></strong>
+              </div>
+              <a href="#" class="btn-reserve">예약하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 원형 테마 여행지 -->
+    <section>
+      <div class="section-title-wrap">
+        <h2 class="section-title">가을바람 따라 떠나는 여행</h2>
+      </div>
+      <div class="theme-circles" id="themeCircles"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    
+    <!-- 최상단 CS 퀵메뉴 -->
+    <div class="footer-cs-quick">
+      <div class="inner">
+        <ul class="footer-cs-list" id="footerCsList"></ul>
+      </div>
+    </div>
+
+    <!-- 고객센터 안내 및 대표번호 3개 -->
+    <div class="footer-cs-main">
+      <div class="inner cs-flex-box">
+        <div class="cs-left-info">
+          <h3 class="cs-main-title">노랑풍선 고객센터</h3>
+          <p class="cs-hours"><strong>상담시간</strong> 평일 오전 9시 ~ 오후 6시 (토,일요일 및 공휴일 휴무)</p>
+          <ul class="cs-notice-list">
+            <li>· 해외항공권 변경, 투어&티켓, 렌터카 취소/변경/환불: 평일 오후 5시까지</li>
+            <li>· 호텔 취소/변경/환불: 평일 오후 4시까지</li>
+          </ul>
+        </div>
+        <div class="cs-call-group" id="footerCsCallGroup"></div>
+      </div>
+    </div>
+
+    <!-- 약관 및 SNS 링크 바 -->
+    <div class="footer-policy-bar">
+      <div class="inner footer-policy-inner">
+        <ul class="policy-list" id="footerPolicyList"></ul>
+        <div class="sns-icons">
+          <a href="#" class="sns-btn" aria-label="Facebook">f</a>
+          <a href="#" class="sns-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="sns-btn" aria-label="YouTube">▶</a>
+          <a href="#" class="sns-btn" aria-label="KakaoTalk">TALK</a>
+          <a href="#" class="sns-btn" aria-label="Blog">blog</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 회사 정보 & 고객센터 제휴처 -->
+    <div class="footer-company-detail">
+      <div class="inner">
+        <div class="company-detail-flex">
+          <div class="company-left">
+            <div class="company-header-row">
+              <strong class="company-name">(주)노랑풍선</strong>
+              <span class="kosdaq-badge">KOSDAQ 코스닥상장법인</span>
+            </div>
+            <p>대표이사 김진국 | 서울특별시 중구 수표로31, 노랑풍선빌딩</p>
+            <p>사업자등록번호 104-81-64440 | 관광사업자등록번호 제2006-000003호 | 통신판매업신고번호 제2008-서울중구-0278 <a href="#" style="text-decoration:underline;">[사업자 정보확인]</a></p>
+            <p>[부산지사] 부산광역시 부산진구 중앙대로668, 9층 912호 (부전동, 에이원프라자) | 사업자등록번호 870-85-01900</p>
+            <p style="margin-top:6px;">영업배상책임보험가입 총 20억원 · 한국관광협회중앙회 여행공제회 공제영업보증가입 15억 1천만원 · 공제기획여행보증가입 7억원</p>
+          </div>
+
+          <div class="company-right">
+            <h4 class="cs-info-title">고객센터 &gt;</h4>
+            <p>패키지여행 상담 <strong>1544-2288</strong> &nbsp;&nbsp; 자유여행 상담 <strong>1644-3399</strong></p>
+            <p>부산/지방출발 상담 <strong>051-713-0710</strong></p>
+            <div class="email-list" id="footerEmailList"></div>
+          </div>
+        </div>
+
+        <!-- 8-5. 7개 품질 및 보안 인증마크 -->
+        <div class="cert-mark-grid" id="footerCertGrid"></div>
+
+        <!-- 8-6. 법적 책임 고지문 및 카피라이트 -->
+        <div class="footer-legal-notice">
+          <p>· 노랑풍선은 개별 항공권, 단품 및 일부 여행상품에 대하여 판매중개자로서 통신판매의 당사자가 아닙니다. 따라서 해당 상품의 상품·거래정보 및 거래 등에 대하여 책임을 지지 않습니다.</p>
+          <p>· 항공권 또는 항공권이 포함된 상품의 경우, 표시되는 상품요금은 세금 및 예상 유류할증료가 포함된 가격이며, 유류할증료는 유가 및 환율 등에 따라 변동될 수 있습니다.</p>
+          <p>· 노랑풍선의 '예금주' 계좌가 아닌, 다른 계좌(개인, 대리점 등)로 입금하실 경우 발생하는 피해에 관하여 당사는 책임지지 않습니다.</p>
+          <p>· 고객님의 안전하고 편안한 여행을 위해 꼭 알아두셔야 할 여행 안전 유의사항을 확인해주세요. <a href="#" style="text-decoration:underline;">자세히보기 &gt;</a></p>
+          <p class="footer-copyright">© Yellow Balloon tour. All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- JS 비동기 통신 스크립트 연결 -->
+  <script src="js/app.js"></script>
+</body>
+</html>
