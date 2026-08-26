@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>노랑풍선 - 다낭/호이안 5일 패키지 상세</title>
+  <link rel="stylesheet" href="css/style.css"> <!-- 메인 공통 헤더/푸터 스타일 -->
+  <link rel="stylesheet" href="css/subStyle.css"> <!-- 서브 페이지 전용 스타일 -->
+</head>
+
+<body>
+
+  <!-- ================= HEADER (공통 네비게이션) ================= -->
+  <header class="header-wrap">
+    <div class="top-util-bar">
+      <div class="inner">
+        <ul id="topNavList">
+          <li><a href="#">로그인</a></li>
+          <li><a href="#">회원가입</a></li>
+          <li><a href="#">예약확인/결제</a></li>
+          <li><a href="#">고객센터</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="main-header">
+      <div class="inner">
+        <a href="index.html" class="logo-box">
+          <img src="img/head/logo_ev.png" alt="노랑풍선 로고">
+          <strong class="logo-main"></strong>
+        </a>
+        <div class="search-box">
+          <input type="text" placeholder="전일정 식사&워터파크 무제한! 괌 PIC" />
+        </div>
+        <nav class="quick-nav">
+          <a href="#">옐로Pick</a><span>·</span>
+          <a href="#">긴급특가</a><span>·</span>
+          <a href="#">8월신상</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SUB MAIN CONTENT ================= -->
+  <div class="inner">
+    <!-- 상단 경로 (Breadcrumb) -->
+    <div class="breadcrumb-bar">
+      홈 <span>&gt;</span> <span id="breadcrumbCategory">해외패키지</span>
+    </div>
+
+    <!-- 좌측 본문 + 우측 Sticky 고정 사이드바 레이아웃 -->
+    <div class="detail-layout-container">
+
+      <!-- ---------------- [좌측] 본문 스크롤 영역 ---------------- -->
+      <main class="detail-left-content">
+
+        <!-- 상품 메인 카드 & 갤러리 -->
+        <article class="product-hero-card">
+          <div class="hero-badge-row">
+            <span class="hero-badge">TOP PICK</span>
+            <span class="product-code-txt" id="productCode"></span>
+          </div>
+          <h1 class="hero-title" id="productTitle">불러오는 중...</h1>
+          <p class="hero-summary" id="productSummary"></p>
+
+          <!-- 갤러리 이미지 영역 -->
+          <div class="hero-gallery-box">
+            <div class="main-gallery-img">
+              <img id="mainGalleryImg" src="" alt="상품 대표 이미지">
+            </div>
+            <div class="gallery-thumbs-row" id="galleryThumbs"></div>
+          </div>
+
+          <!-- 항공 / 호텔 스펙 테이블 -->
+          <div class="spec-table-box">
+            <table class="spec-table">
+              <tr>
+                <th>이용 항공</th>
+                <td id="specAirline">-</td>
+              </tr>
+              <tr>
+                <th>출발 일시</th>
+                <td id="specDeparture">-</td>
+              </tr>
+              <tr>
+                <th>도착 일시</th>
+                <td id="specArrival">-</td>
+              </tr>
+              <tr>
+                <th>숙박 호텔</th>
+                <td id="specHotel">-</td>
+              </tr>
+            </table>
+          </div>
+        </article>
+
+        <!-- 스티키 탭 네비게이션 -->
+        <nav class="detail-sticky-tab-nav">
+          <button class="tab-nav-btn active" data-target="sec-benefits">상품 핵심포인트</button>
+          <button class="tab-nav-btn" data-target="sec-itinerary">상세 일정표</button>
+          <button class="tab-nav-btn" data-target="sec-inc-exc">포함/불포함</button>
+        </nav>
+
+        <!-- 핵심 특전 혜택 섹션 -->
+        <section id="sec-benefits" class="section-block">
+          <h3 class="block-title">✨ 노랑풍선 단독 특전 & 혜택</h3>
+          <ul class="benefit-list" id="benefitList"></ul>
+        </section>
+
+        <!--  일자별 1~5일차 상세 일정표 섹션 -->
+        <section id="sec-itinerary" class="section-block">
+          <h3 class="block-title">🗺️ 일자별 여행 일정표</h3>
+          <div id="itineraryTimeline"></div>
+        </section>
+
+        <!--  포함 / 불포함 안내 섹션 -->
+        <section id="sec-inc-exc" class="section-block">
+          <h3 class="block-title">📋 포함 및 불포함 사항</h3>
+          <div class="inc-exc-grid">
+            <div class="inc-box">
+              <h4>🔵 포함 사항</h4>
+              <ul id="inclusionList"></ul>
+            </div>
+            <div class="exc-box">
+              <h4>🔴 불포함 사항</h4>
+              <ul id="exclusionList"></ul>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ---------------- [우측] 고정 계산대 (Sticky 사이드바) ---------------- -->
+      <aside class="detail-right-sidebar">
+        <div class="sidebar-sticky-panel">
+
+          <!-- 가격 요약 -->
+          <div class="panel-price-header">
+            <span class="price-unit-tag">성인 1인 기준</span>
+            <div class="main-price-val" id="sideAdultPrice">0원</div>
+            <span class="fuel-info-msg">유류할증료 및 제세공과금 포함</span>
+          </div>
+
+          <!-- 인원 수량 조절기 -->
+          <div class="qty-select-group">
+            <div class="qty-item-row">
+              <span>성인 (만 12세 이상)</span>
+              <div class="qty-control-box">
+                <button type="button" class="btn-qty" id="btnAdultMinus">-</button>
+                <span class="qty-val-txt" id="txtAdultCount">1</span>
+                <button type="button" class="btn-qty" id="btnAdultPlus">+</button>
+              </div>
+            </div>
+            <div class="qty-item-row">
+              <span>아동 (만 12세 미만)</span>
+              <div class="qty-control-box">
+                <button type="button" class="btn-qty" id="btnChildMinus">-</button>
+                <span class="qty-val-txt" id="txtChildCount">0</span>
+                <button type="button" class="btn-qty" id="btnChildPlus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 실시간 총 결제금액 계산 -->
+          <div class="calc-total-box">
+            <span class="total-txt-label">총 상품 금액</span>
+            <strong class="total-txt-price" id="totalPriceDisplay">0원</strong>
+          </div>
+
+          <!-- 버튼 그룹 -->
+          <div class="sidebar-action-btns">
+            <button type="button" class="btn-booking-main">바로 예약하기</button>
+            <button type="button" class="btn-counsel-sub">전화 상담 예약 (1544-2288)</button>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="inner" style="padding: 30px 16px; font-size: 12px; color: #777;">
+      <p>(주)노랑풍선 | 대표이사: 김진국 | 고객센터: 1544-2288</p>
+      <p style="margin-top: 6px;">© Yellow Balloon tour. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 서브 전용 JS 비동기 통신 스크립트 연결 -->
+  <script src="js/subApp.js"></script>
+</body>
+
+</html>

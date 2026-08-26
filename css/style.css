@@ -8,7 +8,8 @@
 
 body {
   background-color: #ffffff;
-  color: #111111; /* 본문 기본 블랙 */
+  color: #111111;
+  /* 본문 기본 블랙 */
 }
 
 a {
@@ -43,17 +44,22 @@ ul {
 
 .top-util-bar .inner {
   display: flex;
-  justify-content: flex-end; /* 오른쪽 정렬 */
+  justify-content: flex-end;
+  /* 오른쪽 정렬 */
   align-items: center;
 }
 
 .top-util-bar ul,
 #topNavList {
-  display: flex;             /* 세로 목록을 가로 한 줄로 변경 */
-  flex-direction: row;       /* 가로 방향 배치 */
+  display: flex;
+  /* 세로 목록을 가로 한 줄로 변경 */
+  flex-direction: row;
+  /* 가로 방향 배치 */
   align-items: center;
-  gap: 14px;                 /* 메뉴 글자 사이 간격 */
-  list-style: none;          /* 불릿(점) 제거 */
+  gap: 14px;
+  /* 메뉴 글자 사이 간격 */
+  list-style: none;
+  /* 불릿(점) 제거 */
   margin: 0;
   padding: 0;
 }
@@ -64,11 +70,13 @@ ul {
 }
 
 #topNavList li a {
-  color: #777777; /* 최상단 유틸 메뉴 회색 */
+  color: #777777;
+  /* 최상단 유틸 메뉴 회색 */
 }
 
 #topNavList li a:hover {
-  color: #111111;            /* 마우스 올렸을 때 검정색 */
+  color: #111111;
+  /* 마우스 올렸을 때 검정색 */
 }
 
 .main-header {
@@ -124,17 +132,19 @@ ul {
 .quick-nav {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-size: 16px;
   font-weight: 700;
 }
 
 .quick-nav a {
-  color: #222222;           /*  퀵링크 기본 글자색 */
+  color: #222222;
+  /*  퀵링크 기본 글자색 */
 }
 
 .quick-nav a:hover {
-  color: #f37321;           /*  퀵링크 마우스 올렸을 때 색상 (주황/노랑 포인트) */
+  color: #f37321;
+  /*  퀵링크 마우스 올렸을 때 색상 (주황/노랑 포인트) */
 }
 
 .gnb-bar {
@@ -151,12 +161,14 @@ ul {
 .gnb-list a {
   font-size: 16px;
   font-weight: 700;
-  color: #222222;           /* GNB 메뉴 기본 글자색 */
+  color: #222222;
+  /* GNB 메뉴 기본 글자색 */
   transition: color 0.15s;
 }
 
 .gnb-list a:hover {
-  color: #f37321;           /*  GNB 메뉴 마우스 올렸을 때 색상 */
+  color: #f37321;
+  /*  GNB 메뉴 마우스 올렸을 때 색상 */
 }
 
 /* ================= 메인 상단 배너 슬라이더 ================= */
@@ -182,7 +194,8 @@ ul {
 .slider-track {
   display: flex;
   gap: 20px;
-  transition: transform 0.45s ease-in-out; /* 부드럽게 이동하는 애니메이션 */
+  transition: transform 0.45s ease-in-out;
+  /* 부드럽게 이동하는 애니메이션 */
   will-change: transform;
 }
 
@@ -201,11 +214,12 @@ ul {
   align-items: flex-end;
   padding: 20px;
   color: #ffffff;
- }
+}
 
 /* 상단 배너 슬라이드 호버 효과 */
 .banner-card {
-  cursor: pointer; /* 마우스 오버 시 손가락 포인터로 변경 */
+  cursor: pointer;
+  /* 마우스 오버 시 손가락 포인터로 변경 */
 }
 
 .banner-card img {
@@ -230,7 +244,7 @@ ul {
 .banner-card .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.85) 100%);
   z-index: 1;
 }
 
@@ -256,8 +270,10 @@ ul {
 .slider-bottom-bar {
   display: flex;
   align-items: center;
-  justify-content: center; /* ◀ 전체 묶음을 정중앙으로 배치 */
-  gap: 20px;               /* ◀ 게이지선과 우측 버튼들 사이 간격 */
+  justify-content: center;
+  /* ◀ 전체 묶음을 정중앙으로 배치 */
+  gap: 20px;
+  /* ◀ 게이지선과 우측 버튼들 사이 간격 */
   margin-top: 24px;
   width: 100%;
 }
@@ -265,7 +281,8 @@ ul {
 /* 회색 배경 트랙 */
 /* 중앙에 배치될 게이지 트랙 (회색 선) */
 .progress-bar-track {
-  width: 500px;            /* ◀ 중앙에 알맞은 고정 너비 */
+  width: 500px;
+  /* ◀ 중앙에 알맞은 고정 너비 */
   height: 3px;
   background-color: #e5e5e5;
   border-radius: 2px;
@@ -279,7 +296,8 @@ ul {
   top: 0;
   left: 0;
   height: 100%;
-  width: 33.333%;          /* ◀ 기본 3단계 너비 */
+  width: 33.333%;
+  /* ◀ 기본 3단계 너비 */
   background-color: #0a0a0a;
   border-radius: 2px;
   transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s;
@@ -297,7 +315,8 @@ ul {
   font-size: 13px;
   font-weight: 600;
   color: #888888;
-  min-width: 36px;         /* 글자 깜빡임 방지 고정폭 */
+  min-width: 36px;
+  /* 글자 깜빡임 방지 고정폭 */
 }
 
 .btn-arrow {
@@ -352,7 +371,8 @@ ul {
 }
 
 .p-card {
-  cursor: pointer; /* 손가락 포인터로 변경 */
+  cursor: pointer;
+  /* 손가락 포인터로 변경 */
 }
 
 
@@ -559,7 +579,8 @@ ul {
 }
 
 .circle-item {
-  cursor: pointer; /* 손가락 포인터로 변경 */
+  cursor: pointer;
+  /* 손가락 포인터로 변경 */
 }
 
 .circle-item img {
@@ -586,13 +607,14 @@ ul {
 }
 
 .circle-item:hover .circle-text {
-  transform: scale(1.05); /* 글자도 살짝 확대 */
+  transform: scale(1.05);
+  /* 글자도 살짝 확대 */
 }
 
 .circle-item .circle-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 .circle-text {
@@ -743,7 +765,8 @@ ul {
 }
 
 .policy-list a.highlight {
-  color: #2b77e5; /* 개인정보처리방침 강조 파란색 */
+  color: #2b77e5;
+  /* 개인정보처리방침 강조 파란색 */
 }
 
 .sns-icons {

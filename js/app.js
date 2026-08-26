@@ -57,30 +57,45 @@ function renderHeader(header) {
 }
 
 /* ================= 슬라이더 렌더링 ================= */
+// [수정] 상단 프로모션 배너 슬라이더 초기화 및 서브 링크 연결
 function initTopBannerSlider(banners) {
   totalBannersCount = banners.length;
   const track = document.getElementById("sliderTrack");
 
-  track.innerHTML = banners.map(b => `
-    <article class="banner-card">
-      <img src="${b.imageUrl}" alt="${b.title}">
-      <div class="overlay"></div>
-      <div class="banner-content">
-        <p class="banner-tag">${b.tag}</p>
-        <h3 class="banner-title">${b.title}</h3>
-      </div>
-    </article>
-  `).join("");
+  // 각 배너 카드를 <a> 링크 태그로 감싸서 클릭 시 서브 화면으로 이동
+  track.innerHTML = banners.map((b, index) => {
+    // 배너 데이터에 id가 있으면 사용하고, 없으면 순서대로 번호(1, 2, 3...) 부여
+    const targetId = b.id || (index + 1);
 
-  document.getElementById("btnPrev").addEventListener("click", () => {
-    moveSlide(-1);
-    resetAutoSlide();
-  });
+    return `
+      <a href="detailPackage.html?id=${targetId}" class="banner-card" style="text-decoration: none; color: inherit;">
+        <img src="${b.imageUrl}" alt="${b.title}">
+        <div class="overlay"></div>
+        <div class="banner-content">
+          <p class="banner-tag">${b.tag}</p>
+          <h3 class="banner-title">${b.title}</h3>
+        </div>
+      </a>
+    `;
+  }).join("");
 
-  document.getElementById("btnNext").addEventListener("click", () => {
-    moveSlide(1);
-    resetAutoSlide();
-  });
+  // 좌/우 화살표 버튼 이벤트
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+
+  if (btnPrev) {
+    btnPrev.onclick = () => {
+      moveSlide(-1);
+      resetAutoSlide();
+    };
+  }
+
+  if (btnNext) {
+    btnNext.onclick = () => {
+      moveSlide(1);
+      resetAutoSlide();
+    };
+  }
 
   updateSliderUI();
   startAutoSlide();
@@ -145,21 +160,30 @@ function resetAutoSlide() {
 
 
 /* ================= 상품 목록 렌더링 ================= */
+// 메인 최근 본 여행 상품 목록 렌더링 함수
 function renderRecentProducts(products) {
   const container = document.getElementById("recentProducts");
-  container.innerHTML = products.map(p => `
-    <article class="p-card">
-      <div class="p-thumb">
-        <img src="${p.imageUrl}" alt="${p.title}">
-        <span class="p-badge">${p.badge}</span>
-      </div>
-      <div class="p-info">
-        <h4 class="p-title">${p.title}</h4>
-        <p class="p-period">${p.period}</p>
-        <p class="p-price">${p.price}<span>원</span></p>
-      </div>
-    </article>
-  `).join("");
+  if (!container) return;
+
+  // 카드 클릭 시 ?id=1, ?id=2 번호표를 주소창에 달고 이동하도록 <a> 태그 적용
+  container.innerHTML = products.map((item, index) => {
+    // 상품 객체에 id가 없으면 순서대로 1, 2, 3 번호 부여
+    const productId = item.id || (index + 1);
+    
+    return `
+      <a href="detailPackage.html?id=${productId}" class="p-card" style="text-decoration: none; color: inherit;">
+        <div class="p-thumb">
+          <img src="${item.imageUrl}" alt="${item.title}">
+          <span class="p-badge">${item.badge}</span>
+        </div>
+        <div class="p-info">
+          <h4 class="p-title">${item.title}</h4>
+          <p class="p-period">${item.period}</p>
+          <p class="p-price">${item.price}<span>원~</span></p>
+        </div>
+      </a>
+    `;
+  }).join("");
 }
 
 /* ================= 타임특가 렌더링 ================= */
