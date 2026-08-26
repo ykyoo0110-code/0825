@@ -5,7 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>노랑풍선 - 다낭/호이안 5일 패키지 상세</title>
-  <link rel="stylesheet" href="css/style.css"> <!-- 메인 공통 헤더/푸터 스타일 -->
+
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/subStyle.css"> <!-- 서브 페이지 전용 스타일 -->
 </head>
 
@@ -25,7 +29,7 @@
     </div>
     <div class="main-header">
       <div class="inner">
-        <a href="index.html" class="logo-box">
+        <a href="index.html" class="logo-box" target="_self">
           <img src="img/head/logo_ev.png" alt="노랑풍선 로고">
           <strong class="logo-main"></strong>
         </a>
@@ -188,7 +192,7 @@
   </footer>
 
   <!-- 서브 전용 JS 비동기 통신 스크립트 연결 -->
-  <script src="js/subApp.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>

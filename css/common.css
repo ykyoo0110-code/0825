@@ -1,0 +1,419 @@
+@charset "utf-8";
+/* ================= 2. HEADER 디자인 ================= */
+.header-wrap {
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.top-util-bar {
+  background: #f8f8f8;
+  font-size: 11px;
+  color: #777777;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.top-util-bar .inner {
+  display: flex;
+  justify-content: flex-end;
+  /* 오른쪽 정렬 */
+  align-items: center;
+}
+
+.top-util-bar ul,
+#topNavList {
+  display: flex;
+  /* 세로 목록을 가로 한 줄로 변경 */
+  flex-direction: row;
+  /* 가로 방향 배치 */
+  align-items: center;
+  gap: 14px;
+  /* 메뉴 글자 사이 간격 */
+  list-style: none;
+  /* 불릿(점) 제거 */
+  margin: 0;
+  padding: 0;
+}
+
+#topNavList {
+  display: flex;
+  gap: 14px;
+}
+
+#topNavList li a {
+  color: #777777;
+  /* 최상단 유틸 메뉴 회색 */
+}
+
+#topNavList li a:hover {
+  color: #111111;
+  /* 마우스 올렸을 때 검정색 */
+}
+
+.main-header {
+  padding: 14px 0;
+}
+
+.main-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* 노란색 풍선 로고 마크 */
+.balloon-icon {
+  width: 36px;
+  height: 36px;
+  background: #ffc200;
+  border: 2px solid #111111;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.logo-main {
+  font-size: 22px;
+  font-weight: 900;
+  color: #111;
+}
+
+/* 노란색 타원형 검색창 */
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 2px solid #ffb800;
+  border-radius: 25px;
+  padding: 6px 16px;
+  width: 340px;
+  height: 46px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+}
+
+.quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.quick-nav a {
+  color: #222222;
+  /*  퀵링크 기본 글자색 */
+}
+
+.quick-nav a:hover {
+  color: #f37321;
+  /*  퀵링크 마우스 올렸을 때 색상 (주황/노랑 포인트) */
+}
+
+.gnb-bar {
+  padding: 10px 0 12px;
+}
+
+.gnb-list {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.gnb-list a {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+  /* GNB 메뉴 기본 글자색 */
+  transition: color 0.15s;
+}
+
+.gnb-list a:hover {
+  color: #f37321;
+  /*  GNB 메뉴 마우스 올렸을 때 색상 */
+}
+
+/* ================= 메인 상단 배너 슬라이더 ================= */
+.top-banners-section {
+  padding: 24px 0 30px;
+}
+
+
+
+/* =================================================================
+   FOOTER 스타일 
+   ================================================================= */
+.site-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e2e2;
+  color: #333333;
+  margin-top: 60px;
+}
+
+/* [8-1] 최상단 CS 퀵메뉴 바 */
+.footer-cs-quick {
+  background-color: #f7f7f7;
+  border-bottom: 1px solid #ededed;
+  padding: 12px 0;
+}
+
+.footer-cs-list {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #444444;
+}
+
+.footer-cs-list a:hover {
+  color: #111111;
+}
+
+/* [8-2] 중앙 노랑풍선 고객센터 & 전화번호 영역 */
+.footer-cs-main {
+  padding: 36px 0 30px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cs-flex-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* 좌측 운영시간 안내 */
+.cs-left-info {
+  flex: 1.1;
+  padding-right: 30px;
+}
+
+.cs-main-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 14px;
+}
+
+.cs-hours {
+  font-size: 13px;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.cs-hours strong {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.cs-notice-list {
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.8;
+}
+
+/* 우측 3개 전화번호 박스 */
+.cs-call-group {
+  flex: 1.4;
+  display: flex;
+  justify-content: space-between;
+  border-left: 1px solid #f0f0f0;
+  padding-left: 36px;
+}
+
+.cs-call-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.cs-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.cs-call-title {
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 6px;
+}
+
+.cs-call-num {
+  font-size: 22px;
+  font-weight: 900;
+  color: #111111;
+  letter-spacing: -0.5px;
+}
+
+.btn-cs-sub {
+  margin-top: 10px;
+  font-size: 11px;
+  border: 1px solid #333333;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #222222;
+  cursor: pointer;
+}
+
+/* [8-3] 약관 및 SNS 링크 바 */
+.footer-policy-bar {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.footer-policy-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.policy-list {
+  display: flex;
+  gap: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.policy-list a.highlight {
+  color: #2b77e5;
+  /* 개인정보처리방침 강조 파란색 */
+}
+
+.sns-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.sns-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #333;
+}
+
+/* [8-4] 회사 상세정보 & 고객센터 메일 제휴 안내 */
+.footer-company-detail {
+  padding: 24px 0 20px;
+  font-size: 11px;
+  color: #666666;
+  line-height: 1.8;
+}
+
+.company-detail-flex {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.company-left {
+  flex: 1.5;
+}
+
+.company-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.company-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.kosdaq-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: #f37321;
+}
+
+.company-right {
+  flex: 1;
+}
+
+.cs-info-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.email-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 14px;
+  margin-top: 8px;
+}
+
+.email-list span {
+  color: #333;
+}
+
+.email-list a {
+  text-decoration: underline;
+  color: #666;
+}
+
+/* [8-5] 7개 품질/보안 인증 마크 그리드 */
+.cert-mark-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+}
+
+.cert-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 10px;
+  color: #555555;
+  background-color: #fafafa;
+}
+
+.cert-title {
+  font-weight: 800;
+  color: #222222;
+  margin-bottom: 2px;
+}
+
+.cert-sub {
+  white-space: pre-line;
+  line-height: 1.2;
+}
+
+/* [8-6] 법적 고지사항 및 카피라이트 */
+.footer-legal-notice {
+  font-size: 10.5px;
+  color: #888888;
+  line-height: 1.7;
+  padding-bottom: 30px;
+}
+
+.footer-copyright {
+  margin-top: 12px;
+  color: #555555;
+}
